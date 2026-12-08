@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2000, 2024 IBM Corporation and others.
+ * Copyright (c) 2000, 2026 IBM Corporation and others.
  *
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -479,7 +479,12 @@ public class SourceViewer extends TextViewer
 			if (textWidget != null) {
 				// Match the canvas background to the text widget so the RulerLayout gap blends in.
 				syncCompositeBackground(textWidget);
-				textWidget.addPaintListener(e -> syncCompositeBackground(textWidget));
+				// Do not change the parent while it is being painted, apply the colour after the paint.
+				textWidget.addPaintListener(e -> {
+					if (fComposite != null && !textWidget.getBackground().equals(fComposite.getBackground())) {
+						textWidget.getDisplay().asyncExec(() -> syncCompositeBackground(textWidget));
+					}
+				});
 			}
 		}
 	}
