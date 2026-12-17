@@ -139,6 +139,7 @@ public class RegistrationWindows implements IOperatingSystemRegistration {
 	 *
 	 * @return returns the launcher
 	 */
+	@SuppressWarnings("deprecation") // new URL(String), see below
 	private String getLauncherFromHomeLocation() {
 		String homeLocation = System.getProperty("eclipse.home.location"); //$NON-NLS-1$
 		Assert.isNotNull(homeLocation, "home location must not be null"); //$NON-NLS-1$
